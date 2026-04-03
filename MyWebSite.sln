@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyWebSite", "MyWebSite\MyWebSite.csproj", "{46C5F080-BFE8-4478-8B3E-09DC7EA94F6A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyWebSite.Domain", "MyWebSite.Domain\MyWebSite.Domain.csproj", "{EACCBAA2-2D45-405A-ABCD-E6A22E7F9D74}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyWebSite.Infrastructure", "MyWebSite.Infrastructure\MyWebSite.Infrastructure.csproj", "{5C00965F-4355-428B-9721-EB64F1D5D803}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{46C5F080-BFE8-4478-8B3E-09DC7EA94F6A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46C5F080-BFE8-4478-8B3E-09DC7EA94F6A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46C5F080-BFE8-4478-8B3E-09DC7EA94F6A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46C5F080-BFE8-4478-8B3E-09DC7EA94F6A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EACCBAA2-2D45-405A-ABCD-E6A22E7F9D74}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EACCBAA2-2D45-405A-ABCD-E6A22E7F9D74}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EACCBAA2-2D45-405A-ABCD-E6A22E7F9D74}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EACCBAA2-2D45-405A-ABCD-E6A22E7F9D74}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5C00965F-4355-428B-9721-EB64F1D5D803}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C00965F-4355-428B-9721-EB64F1D5D803}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C00965F-4355-428B-9721-EB64F1D5D803}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C00965F-4355-428B-9721-EB64F1D5D803}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,24 @@
+﻿@model IEnumerable<MyWebSite.Models.ServiceDto>
+
+<nav id="nav">
+    <ul>
+        <li>
+            <span>Услуги</span>
+            <ul>
+                @foreach (var service in Model)
+                {
+                    <li>
+                        <a asp-controller="ShowServices" 
+                           asp-action="Show" 
+                           asp-route-id="@service.Id">
+                            @service.Name
+                        </a>
+                    </li>
+                }
+            </ul>
+        </li>
+        <li><a asp-controller="Admin" asp-action="Index">Admin panel</a></li>
+        <li><a asp-controller="Account" asp-action="Login">Login</a></li>
+        <li><a asp-controller="Home" asp-action="Contact">Contacts</a></li>
+    </ul>
+</nav>

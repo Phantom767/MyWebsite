@@ -1,0 +1,83 @@
+@model MyWebSite.Models.ServicesViewModel
+@{
+    ViewData["Name"] = "Панель администратора";
+}
+<div>
+    <h2>@ViewData["Name"]</h2>
+    <div>
+        <h3>Категории услуг</h3>
+        <div class="div-box">
+            <a asp-controller="Admin"
+               asp-action="EditCategory"
+               asp-route-id="">
+                Добавить категорию услуг
+            </a>
+        </div>
+        @if (Model?.ServiceCategories?.Any() == true)
+        {
+            <div>
+                @foreach (var category in Model.ServiceCategories)
+                {
+                    <div class="div-box">
+                        <a asp-controller="Admin"
+                           asp-action="EditCategory"
+                           asp-route-id="@category.Id">
+                            редактировать
+                        </a>
+                        <form style="display: inline-block;" asp-controller="Admin" asp-action="CategoryDelete" asp-route-id="@category.Id" method="post">
+                            <input type="hidden" value="@category.Id" />
+                            <button type="submit" style="background: none; border: none; padding: 0; color: #007bff; text-decoration: underline; cursor: pointer;">
+                                удалить
+                            </button>
+                        </form>
+                        <span>@category.Name</span>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+    <div>
+        <h3>Наши услуги</h3>
+        <div class="div-box">
+            <a asp-controller="Admin"
+               asp-action="Edit"
+               asp-route-id="">
+                добавить услугу
+            </a>
+        </div>
+        @if (Model != null && Model.Services.Any())
+        {
+            <div>
+                @foreach (var service in Model.Services)
+                {
+                    <div class="div-box">
+                        <a asp-controller="Admin"
+                           asp-action="Edit"
+                           asp-route-id="@service.Id">
+                            редактировать
+                        </a>
+                        <form style="display: inline-block;" asp-controller="Admin" asp-action="ServicesDelete" method="post">
+                            <input type="hidden" value="@service.Id" />
+                            <button type="submit" style="background: none; border: none; padding: 0; color: #007bff; text-decoration: underline; cursor: pointer;">
+                                удалить
+                            </button>
+                        </form>
+                        <span>
+                            @service.Category?.Name |
+                            <a asp-controller="Admin" 
+                               asp-action="Edit" 
+                               asp-route-id="@service.Id">
+                                @service.Name
+                            </a>
+                        </span>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+    <div class="div-box">
+        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+            <input type="submit" value="Выйти"/>
+        </form>
+    </div>
+</div>

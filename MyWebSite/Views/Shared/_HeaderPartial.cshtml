@@ -1,0 +1,12 @@
+﻿<div id="header-wrapper">
+    <div class="container">
+        <header id="header">
+            <div class="inner">
+                <h1>
+                    <a asp-area="" asp-controller="Home" asp-action="Index" id="logo"> @AppSettings.Value.Company.CompanyName</a>
+                </h1>
+                    @await Component.InvokeAsync("ServicesMenu")
+            </div>
+        </header>
+    </div>
+</div>

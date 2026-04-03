@@ -1,0 +1,58 @@
+@model MyWebSite.Models.ServiceDto
+@{
+    ViewData["Name"] = Model.Name;
+}
+<style>
+    .img-block {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        padding: 5px;
+    }
+</style>
+@await Html.PartialAsync("_SidebarPartial")
+<div class="col-8 col-12-medium imp-medium">
+    <div id="content">
+        <h2 class="service-item">
+            @ViewData["Name"]
+        </h2>
+        @if (Model.CategoryName != null)
+        {
+            <div class="service-item">
+                Категория: <span class="text-bold">@Model.CategoryName</span>
+            </div>
+        }
+        <div class="service-item">
+            Тип услуги: <span class="text-bold">@Model.Type</span>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.Photo))
+        {
+            <div class="service-item">
+                    @if (!string.IsNullOrEmpty(Model.Photo))
+                    {
+                        <img class="img-block" src="/images/@Model.Photo" alt="@Model.Name" />
+                    }
+                    else
+                    {
+                        <p>Изображение не загружено</p>
+                    }
+            </div>
+        }
+        <div class="service-item">
+            краткое описание: <span class="text-bold">@Model.DescriptionShort</span>
+        </div>
+        <div class="service-item">
+            Полное описание: <span class="text-bold">@Html.Raw(Model.Description)</span>
+        </div>
+        <div class="service-item">
+            дата создание: <span class="text-bold">@Model.CreatedAt</span>
+        </div>
+        <div class="service-item">
+            дата обновления: <span class="text-bold">@Model.UpdatedAt</span>
+        </div>
+    </div>
+</div>
+
+I

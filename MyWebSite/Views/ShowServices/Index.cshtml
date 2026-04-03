@@ -1,0 +1,50 @@
+﻿@model IEnumerable<MyWebSite.Models.ServiceDto>
+@{
+    ViewData["Name"] = "Наши Услуги";
+}
+
+@await Html.PartialAsync("_SidebarPartial")
+<div class="col-8 col-12-medium imp-medium">
+    <div id="content">
+        @if (Model.Any())
+        {
+            <section class="icon fa-file-alt">
+                <h2>@ViewData["Name"]</h2>
+                    @foreach (var entity in Model)
+                    {
+                        <article class="box excerpt">
+                            <a asp-area="" asp-controller="ShowServices" asp-action="Show" asp-route-id="@entity.Id" class="image left image-service-list">
+                                @if (!string.IsNullOrEmpty(entity.Photo))
+                                {
+                                    <img class="img-block" src="/images/@entity.Photo" alt="@entity.Name" />
+                                }
+                                else
+                                {
+                                    <p>Изображение не загружено</p>
+                                }
+                            </a>
+                            <div>
+                                <header>
+                                    <h3>
+                                        <a asp-controller="ShowServices" asp-action="Show" asp-route-id="@entity.Id">
+                                            @entity.Name
+                                        </a>
+                                    </h3>
+                                </header>
+                                @if (entity.CategoryName != null)
+                                {
+                                    <div>
+                                        Категория: <span class="text-bold">@entity.CategoryName</span>
+                                    </div>
+                                }
+                                <a asp-area="" asp-controller="ShowServices" asp-action="Show" asp-route-id="@entity.Id" class="button small icon fa-file-alt">Подробнее</a>
+                                <p>
+                                    краткое описание: <span class="text-bold">@entity.DescriptionShort</span>
+                                </p>
+                            </div>
+                        </article>
+                    }
+            </section>
+        }
+    </div>
+</div>
